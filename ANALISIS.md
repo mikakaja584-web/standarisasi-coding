@@ -6,13 +6,13 @@ Berdasarkan skenario, terdapat 15 developer yang melakukan commit langsung ke br
 
 ### Masalah Utama
 
-| No. | Masalah | Dampak |
-|---|---|---|
-| 1 | Tidak ada branch strategy | Konflik merge dan branch utama berisiko rusak. |
-| 2 | Tidak ada code review | Kesalahan dan kode berkualitas rendah dapat masuk ke production. |
-| 3 | Tidak ada CI/CD | Bug tidak terdeteksi secara otomatis sebelum deployment. |
-| 4 | Test coverage hanya 25% | Sebagian besar kode belum diuji sehingga risiko regresi tinggi. |
-| 5 | Tidak ada quality gate | Tidak ada standar minimum untuk memastikan kualitas kode. |
+| No. | Masalah                   | Dampak                                                           |
+| --- | ------------------------- | ---------------------------------------------------------------- |
+| 1   | Tidak ada branch strategy | Konflik merge dan branch utama berisiko rusak.                   |
+| 2   | Tidak ada code review     | Kesalahan dan kode berkualitas rendah dapat masuk ke production. |
+| 3   | Tidak ada CI/CD           | Bug tidak terdeteksi secara otomatis sebelum deployment.         |
+| 4   | Test coverage hanya 25%   | Sebagian besar kode belum diuji sehingga risiko regresi tinggi.  |
+| 5   | Tidak ada quality gate    | Tidak ada standar minimum untuk memastikan kualitas kode.        |
 
 ### Akar Masalah
 
@@ -25,6 +25,7 @@ Kurangnya standarisasi proses integrasi kode. Seluruh developer bekerja tanpa at
 **Alasan:** Branch utama harus dilindungi agar perubahan yang belum diperiksa tidak langsung masuk ke `main`.
 
 **Aksi:**
+
 - Mengaktifkan branch protection pada branch `main`.
 - Mewajibkan Pull Request (PR).
 - Mewajibkan minimal satu reviewer sebelum perubahan digabungkan.
@@ -34,6 +35,7 @@ Kurangnya standarisasi proses integrasi kode. Seluruh developer bekerja tanpa at
 **Alasan:** CI membantu mendeteksi kesalahan build, lint, dan test lebih awal.
 
 **Aksi:**
+
 - Menggunakan GitHub Actions.
 - Menjalankan lint dan unit test secara otomatis.
 - Menjalankan pipeline setiap ada push dan Pull Request.
@@ -43,6 +45,7 @@ Kurangnya standarisasi proses integrasi kode. Seluruh developer bekerja tanpa at
 **Alasan:** Coverage 25% masih terlalu rendah untuk memberikan kepercayaan terhadap kualitas aplikasi.
 
 **Aksi:**
+
 - Menambahkan unit test pada modul penting.
 - Meningkatkan coverage secara bertahap sebesar 10% setiap dua minggu.
 - Memprioritaskan kode yang paling sering mengalami bug.
@@ -52,17 +55,18 @@ Kurangnya standarisasi proses integrasi kode. Seluruh developer bekerja tanpa at
 **Alasan:** Setelah proses integrasi dan pengujian berjalan stabil, tim dapat menerapkan pemeriksaan kualitas dan deployment otomatis.
 
 **Aksi:**
+
 - Menetapkan batas minimum test coverage pada pipeline CI.
 - Menggunakan coverage reporting.
 - Menerapkan deployment otomatis ke staging setelah seluruh pemeriksaan berhasil.
 
 ## 3. Roadmap Implementasi 3 Bulan
 
-| Periode | Fokus | Rencana Implementasi |
-|---|---|---|
-| Bulan 1 — Fondasi | Standarisasi proses | Mengaktifkan branch protection, menerapkan conventional commits, mewajibkan PR dan satu reviewer, membuat CI dasar, serta melakukan sosialisasi standar kepada tim. |
-| Bulan 2 — Peningkatan | Kualitas pengujian | Meningkatkan coverage menjadi 50%, mewajibkan unit test untuk fitur baru, menggunakan Codecov, membuat checklist code review, dan melakukan refactoring pada lima modul kritis. |
-| Bulan 3 — Otomatisasi | Quality gate dan deployment | Menerapkan coverage threshold pada CI, mengaktifkan quality gate, melakukan deployment otomatis ke staging, serta mengevaluasi efektivitas pipeline. |
+| Periode               | Fokus                       | Rencana Implementasi                                                                                                                                                            |
+| --------------------- | --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Bulan 1 — Fondasi     | Standarisasi proses         | Mengaktifkan branch protection, menerapkan conventional commits, mewajibkan PR dan satu reviewer, membuat CI dasar, serta melakukan sosialisasi standar kepada tim.             |
+| Bulan 2 — Peningkatan | Kualitas pengujian          | Meningkatkan coverage menjadi 50%, mewajibkan unit test untuk fitur baru, menggunakan Codecov, membuat checklist code review, dan melakukan refactoring pada lima modul kritis. |
+| Bulan 3 — Otomatisasi | Quality gate dan deployment | Menerapkan coverage threshold pada CI, mengaktifkan quality gate, melakukan deployment otomatis ke staging, serta mengevaluasi efektivitas pipeline.                            |
 
 ## 4. Kesimpulan
 
